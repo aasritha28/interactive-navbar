@@ -1,0 +1,269 @@
+
+/* SMOOTH SCROLL */
+html {
+  scroll-behavior: smooth;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(120deg, #74ebd5, #9face6);
+  color: white;
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(90deg, #ff4d4d, #ffcc00);
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 30px;
+
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+
+  z-index: 1000;
+
+  transition: 0.3s ease;
+}
+
+/* ⭐ NAVBAR SCROLL EFFECT */
+.navbar.scrolled {
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(15px);
+  padding: 10px 30px;
+}
+
+/* LOGO */
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* NAV LINKS */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+/* LINKS */
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  position: relative;
+}
+
+/* UNDERLINE EFFECT */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #ff4d4d;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* ACTIVE LINK */
+.nav-links li a.active {
+  color: #ffcc00;
+}
+
+/* DARK MODE BUTTON */
+#themeToggle {
+  background: #ff4d4d;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  color: white;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+/* HERO */
+.hero h1 {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 20px;
+}
+
+/* TYPING TEXT */
+#typing-text {
+  color: #ffcc00;
+  font-weight: bold;
+}
+
+/* CURSOR */
+.cursor {
+  color: #ffcc00;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* ABOUT */
+.about-section {
+  background: rgba(255,255,255,0.1);
+}
+
+/* SKILLS */
+.skills span {
+  background: white;
+  color: black;
+  padding: 10px 15px;
+  margin: 5px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+/* SERVICES */
+.service-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  padding: 20px;
+  width: 250px;
+  border-radius: 15px;
+}
+
+/* PROJECTS */
+.project-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.project-card {
+  background: rgba(255,255,255,0.15);
+  padding: 20px;
+  width: 250px;
+  border-radius: 15px;
+}
+
+/* CONTACT */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 300px;
+  margin: auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 30px;
+  background: rgba(0,0,0,0.3);
+}
+
+/* SOCIAL */
+.social-icons a {
+  margin: 10px;
+  font-size: 20px;
+}
+
+/* SCROLL ANIMATION */
+.hidden {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 1s;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* DARK MODE */
+body.dark {
+  background: #121212;
+  color: white;
+}
+
+body.dark .navbar {
+  background: rgba(0,0,0,0.7);
+}
+
+body.dark .card,
+body.dark .project-card,
+body.dark .about-section {
+  background: rgba(255,255,255,0.1);
+}
